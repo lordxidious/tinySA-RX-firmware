@@ -1,0 +1,32 @@
+THIRD PARTY
+
+Every file in tinySA4_RX-*-source.zip taken from elsewhere, with its license. The firmware is GNU GPL version 3 or later.
+
+tinySA firmware
+  Source:  https://github.com/erikkaashoek/tinySA (upstream)
+  Authors: Erik Kaashoek, with contributors edy555, hugen79, cho45 and DiSlord (docs/FIRMWARE.md, Credit)
+  License: GNU General Public License version 3 or later (header of main.c and the other .c files)
+
+ChibiOS
+  Source:  https://github.com/edy555/ChibiOS, branch I2SFULLDUPLEX, commit 0cfe7f528599d634c7e77b27984b24b9ad0c4d4c
+           (was a submodule). The ChibiOS folder holds only the files the F303 (ZS407) and F072 builds use.
+  License: RT kernel under GNU General Public License version 3; HAL under Apache License 2.0
+           (ChibiOS/license.txt and the file headers); CMSIS headers under the ARM license in their headers
+  Changed: hal_usb.c, hal_usb_lld.c, hal_usb_lld.h, hal_gpt_lld.c and hal_pwm_lld.c have
+           published ChibiOS bug fixes added, and CMSIS core_cmFunc.h has the "sp" clobber removed
+           as in CMSIS 5; each says so where it is changed. The .mk files read chconf.h and halconf.h
+           from $(CONFDIR) (the config folder), as later ChibiOS does. drivers/hal_adc_lld.c is
+           Erik's copy of the ChibiOS ADC driver, with published ChibiOS bug fixes added; it says so
+           in its header.
+
+FatFs
+  Source:  the FatFs folder, by ChaN
+  License: FatFs license (BSD style, header of FatFs/ff.c)
+  Version: R0.16 with ChaN's patches 1 and 2 (ff16p1.diff, ff16p2.diff), from https://elm-chan.org/fsw/ff/
+  Changed: ffconf.h set for this firmware; ff.c loads and stores multi-byte words with memcpy
+           when _WORD_ACCESS is 1 (Erik's option, kept), and checks two exFAT boot sector bytes
+           before using them as shift counts (found by fuzzing; each change is marked tinySA)
+
+Arm GNU Toolchain 11.3.Rel1
+  Used to build only, not part of the firmware.
+  Source:  https://developer.arm.com/downloads/-/arm-gnu-toolchain-downloads
