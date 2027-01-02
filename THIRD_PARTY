@@ -1,11 +1,19 @@
 THIRD PARTY
 
-Every file in tinySA4_RX-*-source.zip taken from elsewhere, with its license. The firmware is GNU GPL version 3 or later.
+Every file in tinySA4_RX-*-source.zip and APPS.ZIP taken from elsewhere, with its license. The firmware is GNU GPL version 3 or later.
 
 tinySA firmware
   Source:  https://github.com/erikkaashoek/tinySA (upstream)
   Authors: Erik Kaashoek, with contributors edy555, hugen79, cho45 and DiSlord (docs/FIRMWARE.md, Credit)
   License: GNU General Public License version 3 or later (header of main.c and the other .c files)
+
+tinySA-apps (the decoders in APPS.ZIP, for the folder APPS of the SD card)
+  Source:  https://github.com/erikkaashoek/tinySA-apps, commit 43dac3f; source/apps in tinySA4_RX-*-source.zip
+  Changed: build.py also takes the compiler from ARM_GCC_PREFIX; lib/mbus.h, lib/fsk4.h, src/wmbus.c, src/wmbus_s.c and
+           test/pcapp.py are changed for the new decoders. Added: P25, NXDN, dPMR, wM-Bus R2 N F2, Trunking, SAT 9600,
+           AFSK, DTMF and Pager (src, radio and test). APPS.ZIP holds the receivers only, without the folder EMULATE.
+  Author:  Erik Kaashoek
+  License: GNU GPL version 3 (source/apps/LICENCE in the source .zip)
 
 ChibiOS
   Source:  https://github.com/edy555/ChibiOS, branch I2SFULLDUPLEX, commit 0cfe7f528599d634c7e77b27984b24b9ad0c4d4c
